@@ -63,6 +63,8 @@ const packages = [
     modules: ["server.ts (Hono, port 3100)", "classifier.ts (Claude API intent classification)", "messenger.ts (thread replies, notifications)", "POST /api/webhook", "POST /api/request", "POST /api/command", "GET /api/status[/:featureId]"] },
   { name: "@conductor/runner", path: "packages/runner", desc: "Bootstrap, orchestrate, and cleanup for CI environments (GitHub Actions, GitLab CI). Remote config support.", color: "#f59e0b", icon: "🏃",
     modules: ["entrypoint.ts", "--mode=full | bootstrap | cleanup", "Auto-detect: GitHub Actions / GitLab CI / local", "Remote config: URL or git repo"] },
+  { name: "@conductor/frontend", path: "packages/frontend", desc: "Web dashboard for monitoring workflows, sessions, DAGs, and event history. Real-time status and controls.", color: "#ec4899", icon: "🖥",
+    modules: ["React + Vite", "Workflow dashboard", "Session monitor", "DAG visualizer", "Event timeline", "Bot command interface"] },
 ];
 
 const timeline = [
@@ -411,16 +413,17 @@ export default function Diagram() {
               <text x={730} y={412} textAnchor="middle" fill="#94a3b8" fontSize={8}>Task fails 3x → notify CC Messenger</text>
               <text x={730} y={424} textAnchor="middle" fill="#94a3b8" fontSize={8}>CI red 30min → investigate + report</text>
               <text x={730} y={436} textAnchor="middle" fill="#94a3b8" fontSize={8}>Terraform/security → ALWAYS human gate</text>
-              <text x={730} y={448} textAnchor="middle" fill="#94a3b8" fontSize={8}>PR 500+ lines → request human review</text>
+              <text x={730} y={448} textAnchor="middle" fill="#94a3b8" fontSize={8}>Critical decisions → ALWAYS human review</text>
 
               <rect x={20} y={475} width={840} height={130} rx={10} fill="#0f172a" stroke="#334155" strokeWidth={1} />
               <text x={440} y={495} textAnchor="middle" fill="#64748b" fontSize={10} fontWeight={700}>CONDUCTOR PACKAGES + KNOWLEDGE + SKILLS</text>
               {[
-                { x: 30, w: 130, label: "@conductor/core", sub: "Types, Store, DAG", color: "#6366f1" },
-                { x: 170, w: 130, label: "@conductor/orch", sub: "Workflow Engine", color: "#3b82f6" },
-                { x: 310, w: 100, label: "@conductor/cli", sub: "CLI Commands", color: "#10b981" },
-                { x: 420, w: 110, label: "@conductor/bot", sub: "Hono API", color: "#a78bfa" },
-                { x: 540, w: 115, label: "@conductor/runner", sub: "CI Bootstrap", color: "#f59e0b" },
+                { x: 30, w: 115, label: "@conductor/core", sub: "Types, Store, DAG", color: "#6366f1" },
+                { x: 155, w: 110, label: "@conductor/orch", sub: "Workflow Engine", color: "#3b82f6" },
+                { x: 275, w: 90, label: "@conductor/cli", sub: "CLI Commands", color: "#10b981" },
+                { x: 375, w: 100, label: "@conductor/bot", sub: "Hono API", color: "#a78bfa" },
+                { x: 485, w: 105, label: "@conductor/runner", sub: "CI Bootstrap", color: "#f59e0b" },
+                { x: 600, w: 115, label: "@conductor/fe", sub: "Web Dashboard", color: "#ec4899" },
               ].map(function(r, i) {
                 return (
                   <g key={i}>
@@ -621,7 +624,7 @@ export default function Diagram() {
             { icon: "🎯", label: "Workflow Engine" },
             { icon: "🗄", label: "SQLite Event Store" },
             { icon: "💻", label: "Claude Code Sessions" },
-            { icon: "📦", label: "5 Packages (Bun)" },
+            { icon: "📦", label: "6 Packages (Bun)" },
             { icon: "📁", label: "templates/ + knowledge/" },
             { icon: "🧠", label: "agent-skills" },
             { icon: "💬", label: "Bot Listener (Hono)" },
