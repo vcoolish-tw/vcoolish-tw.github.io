@@ -297,14 +297,15 @@ export default function Diagram() {
               </defs>
 
               <rect x={20} y={465} width={840} height={100} rx={10} fill="#0f172a" stroke="#334155" strokeWidth={1} />
-              <text x={440} y={485} textAnchor="middle" fill="#64748b" fontSize={10} fontWeight={700}>REPOSITORIES + SKILLS (trustwallet/agent-skills)</text>
+              <text x={440} y={485} textAnchor="middle" fill="#64748b" fontSize={10} fontWeight={700}>REPOSITORIES + SKILLS + KNOWLEDGE</text>
               {[
-                { x: 40, w: 155, label: "mobile-monorepo", sub: "RN / TSDK / Android / iOS", color: "#3b82f6" },
-                { x: 210, w: 130, label: "extension-wallet", sub: "Chrome Extension", color: "#0ea5e9" },
-                { x: 355, w: 105, label: "backend-*", sub: "API Services", color: "#14b8a6" },
-                { x: 475, w: 130, label: "platform-gitops", sub: "Deploy Configs", color: "#f59e0b" },
-                { x: 620, w: 90, label: "terraform", sub: "EKS + Infra", color: "#f59e0b" },
-                { x: 725, w: 120, label: "agent-skills", sub: "SKILL.md plugins", color: "#a78bfa" },
+                { x: 30, w: 135, label: "mobile-monorepo", sub: "RN / Android / iOS", color: "#3b82f6" },
+                { x: 175, w: 120, label: "extension-wallet", sub: "Chrome Extension", color: "#0ea5e9" },
+                { x: 305, w: 95, label: "backend-*", sub: "API Services", color: "#14b8a6" },
+                { x: 410, w: 110, label: "platform-gitops", sub: "Deploy Configs", color: "#f59e0b" },
+                { x: 530, w: 80, label: "terraform", sub: "EKS + Infra", color: "#f59e0b" },
+                { x: 620, w: 105, label: "agent-skills", sub: "SKILL.md plugins", color: "#a78bfa" },
+                { x: 735, w: 115, label: "eng-knowledge", sub: "Shared context", color: "#f472b6" },
               ].map(function(r, i) {
                 return (
                   <g key={i}>
@@ -478,6 +479,7 @@ export default function Diagram() {
             { icon: "🖥", label: "Cowork (Tasks)" },
             { icon: "📁", label: ".orchestra/ (State)" },
             { icon: "🧠", label: "trustwallet/agent-skills" },
+            { icon: "📚", label: "engineering-knowledge" },
             { icon: "💬", label: "CC Bot (Bidirectional)" },
           ].map(function(t) {
             return (
